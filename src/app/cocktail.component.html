@@ -1,0 +1,37 @@
+<div class="row" style="margin-top: 70px">
+    <div class="col-sm-12">
+    @for ( review of review_list; track review ) 
+
+    <div class="container">
+        <div class="row" style="margin-top: 70px">
+          <div class="col-sm-12">
+            @for(business of business_list; track business.name) {
+              <div class="card text-white bg-primary mb-3"
+                style = "cursor: pointer"
+                [routerLink] = "['/cocktails',
+                cocktail._id.$oid]">
+
+                <div class="card-header">
+                  {{ cocktail.strDrink }}
+                </div>
+                <div class="card-body">
+                Category: {{ cocktail.strCategory }}  <!-- Category of the cocktail -->
+                <br />
+                Alcoholic: {{ cocktail.strAlcoholic }} <!-- Alcoholic status -->
+                <br />
+                Glass: {{ cocktail.strGlass }} <!-- Glass type -->
+                </div>
+                <div class="card-footer">
+                    <div *ngFor="let review of cocktail.reviews">
+                        <strong>{{ review.name }}:</strong> {{ review.review }} (Rating: {{ review.rating }})
+                    </div>
+                    <span *ngFor="let star of [].constructor(review.rating)">
+                        <img src="assets/star.png" 
+                        style="width:30px; height:30px">
+                    </span>
+                </div>
+              </div>
+            }
+          </div> <!-- col -->
+        </div> <!-- row -->
+      </div> <!-- container -->

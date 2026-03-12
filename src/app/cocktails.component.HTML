@@ -1,0 +1,32 @@
+<div *ngFor="let cocktail of cocktail_list.data">
+    <div class="container" style="margin-top: 70px">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card mb-1">
+                    <div class="card-body" [routerLink]="['/cocktails', cocktail._id]" style="cursor: pointer">
+                        {{cocktail.strDrink}} - {{cocktail.strCategory}} 
+                        <br>
+                        Alcoholic: {{cocktail.strAlcoholic}} 
+                        <br>
+                        Glass: {{cocktail.strGlass}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+  
+    <!-- Pagination Controls -->
+    <div class="row">
+      <div class="col-sm-4">
+        <button class="btn btn-primary" (click)="previousPage()">Previous</button>
+      </div>
+      <div class="col-sm-4 text-center align-self-center">
+        Showing page {{ this.page }}
+        of {{ this.dataService.getLastPageNumber() }}
+        </div>
+      <div class="col-sm-4 text-end">
+        <button class="btn btn-primary" (click)="nextPage()">Next</button>
+      </div>
+    </div>
+  </div> <!-- container -->  
